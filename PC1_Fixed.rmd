@@ -1,0 +1,434 @@
+---
+title: "PC1"
+author: "g. Aivaliotis"
+date: '2025-10-10'
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+
+
+This practical includes exercises for exploratory data analysis and examples.
+
+#Generate examples of plots
+
+##The following chunk code in R Studio plots a \red{Bar Chart}. 
+
+```{r, echo=FALSE, results = FALSE}
+# Load the ggplot2 library
+library(ggplot2)
+
+# Create a sample data frame (you can replace this with your own data)
+data <- data.frame(Category = c("Category A", "Category B", "Category C"),
+                   Value = c(25, 40, 30))
+
+# Create the bar plot using ggplot2
+ggplot(data, aes(x = Value, y = Category, fill = Category)) +
+  geom_bar(stat = "identity") +  # Create horizontal bars
+  labs(x = "Value", y = "Category") +  # Add axis labels
+  ggtitle("Horizontal Bar Graph") +  # Add a title
+  theme_minimal() +  # Use a minimal theme
+  scale_fill_brewer(palette = "Dark2") +  # Use a nice color palette
+  labs(caption = "Example of Horizontal Bar Chart")  # Add a caption
+```
+
+## Bar Chart using R Studio
+
+
+```{r, echo= FALSE}
+# Load the ggplot2 library
+library(ggplot2)
+
+# Create a sample data frame (you can replace this with your own data)
+data <- data.frame(Category = c("Category A", "Category B", "Category C"),
+                   Value = c(25, 40, 30))
+
+# Create the bar plot using ggplot2
+ggplot(data, aes(x = Value, y = Category, fill = Category)) +
+  geom_bar(stat = "identity") +  # Create horizontal bars
+  labs(x = "Value", y = "Category") +  # Add axis labels
+  ggtitle("Horizontal Bar Graph") +  # Add a title
+  theme_minimal() +  # Use a minimal theme
+  scale_fill_brewer(palette = "Dark2") +  # Use a nice color palette
+  labs(caption = "Example of Horizontal Bar Chart")  # Add a caption
+```
+
+
+
+## Bar Chart using R Studio
+
+
+```{r, echo=FALSE, message=FALSE, warning=FALSE}
+#Another example, for Lecture 1
+# Create a sample data frame 
+data <- data.frame(Category = c("Category A", "Category B", "Category C"),
+                   Value = c(25, 40, 30))
+
+# Create the bar plot using ggplot2
+ggplot(data, aes(x = Category, y = Value, fill = Category)) +
+  geom_bar(stat = "identity", position = "dodge") +  # Create vertical bars
+  labs(
+    title = "Vertical Bar Graph", 
+    subtitle = "Example with Three Categories", 
+    x = "Category", 
+    y = "Value" ,
+    caption = "Example of Vertical Bar Chart") +  # Add axis labels
+  
+  scale_fill_brewer(palette = "Blues") +  # Use a nice color palette
+  theme_minimal() 
+
+```
+
+## Histogram in R Studio using ggplot
+
+##The following code produces a histogram:
+
+```{r}
+# library
+library(ggplot2)
+ 
+# dataset:
+set.seed(1237)
+data=data.frame(value=rnorm(1000))
+
+# basic histogram
+p <- ggplot(data, aes(x=value))+
+  geom_histogram(binwidth = 0.1)+
+  labs(title="Histogram", x= "value", y= "frequency")
+```
+
+```{r, echo=FALSE}
+p
+```
+
+
+```{r, echo=FALSE,message=FALSE, warning=FALSE}
+
+# Create a sample dataset with 300 data points drawn from a beta distribution
+set.seed(123)  # Set a seed for reproducibility
+data <- data.frame(Values = rbeta(300, shape1 = 2, shape2 = 5))  # Adjust parameters as needed
+
+# Create a histogram using ggplot2
+p2<-ggplot(data, aes(x = Values, fill = Values)) +
+  geom_histogram(binwidth = 0.05, color = "black", alpha = 0.7) +  # Adjust binwidth as needed
+  labs(x = "Values", y = "Frequency") +  # Add axis labels
+  ggtitle("Histogram of Data from Beta Distribution") +  # Add a title
+  theme_minimal() +  # Use a minimal theme
+  scale_fill_brewer(palette = "Set3")+  # Use a nice color palette
+  labs(caption = "Example of a Histogram")  # Add a caption 
+p2
+
+```
+
+
+```{r, echo=FALSE, message=FALSE, warning=FALSE}
+
+
+# Create a sample dataset with two groups of data
+set.seed(123)  # Set a seed for reproducibility
+data <- data.frame(
+  Group = rep(c("Normal", "Bimodal"), each = 500),
+  Values = c(rnorm(500), c(rnorm(250, mean = 2, sd = 1.5), rnorm(250, mean = 5, sd = 0.4)))  # Bimodal data
+)
+
+# Create a histogram with two facets (one for each group)
+ggplot(data, aes(x = Values, fill = Group)) +
+  geom_histogram(binwidth = 0.2, color = "black", alpha = 0.7) +
+  labs(x = "Values", y = "Frequency") +
+  ggtitle("Histograms of Normal and Bimodal Distributions") +
+  theme_minimal() +
+  scale_fill_brewer(palette = "Accent") +
+  facet_wrap(~ Group) + labs(caption = "Examples of Histograms")
+
+```
+
+##
+
+
+```{r, echo=FALSE,message=FALSE, warning=FALSE}
+# Load the ggplot2 library
+library(ggplot2)
+
+# Create a sample dataset with three groups of data: Normal, Right-skewed, and Left-skewed
+set.seed(123)  # Set a seed for reproducibility
+data <- data.frame(
+  Group = rep(c("Normal", "Right-skewed", "Left-skewed"), each = 600),
+  Values = c(
+    rnorm(600, mean = 0, sd = 2.5),                          # Normal distribution
+    rgamma(600, shape = 3, scale = 1),    # Right-skewed (positively skewed) distribution
+    -rgamma(600, shape = 3, scale = 1)   # Left-skewed (negatively skewed) distribution
+  )
+)
+
+# # Create a histogram with three facets (one for each group) ## original script
+# ggplot(data, aes(x = Values, fill = Group)) +
+#   geom_histogram(binwidth = 0.5, color = "black", alpha = 0.7) +
+#   labs(x = "Values", y = "Frequency") +
+#   ggtitle("Histograms of Normal, Right-skewed, and Left-skewed Distributions") +
+#   theme_minimal() +
+#   scale_fill_brewer(palette = "Set1") +
+#   facet_wrap(~ Group)+ labs("Examples of Histograms...")
+
+
+# # Create a histogram with three facets (one for each group) ## fixed
+ggplot(data, aes(x = Values, fill = Group)) +
+  geom_histogram(binwidth = 0.5, color = "black", alpha = 0.7) +
+  facet_wrap(~ Group) +
+  scale_fill_brewer(palette = "Set1") +
+  theme_minimal() +
+  guides(fill = "none") +
+  labs(
+    title = "Histograms of Normal, Right-skewed, and Left-skewed Distributions",
+    subtitle = "Each facet shows a different distribution",
+    x = "Values", 
+    y = "Frequency",
+    caption = "Examples of Histograms"
+    )
+```
+## Comparing Histogram v Frequency Polygons
+
+```{r, echo=FALSE,message=FALSE, warning=FALSE}
+# Load necessary libraries
+library(ggplot2)
+
+# Generate 300 random data points from an exponential distribution
+set.seed(123)  # for reproducibility
+data <- rexp(300, rate = 1)
+
+# Create a data frame
+df <- data.frame(Data = data)
+
+# Create a frequency polygon on the left
+left_plot <- ggplot(df, aes(x = Data)) +
+  geom_freqpoly(binwidth = 0.5, color = "blue") +
+  labs(title = "Frequency Polygon", x = "Data", y = "Frequency")
+
+
+# # Create a histogram on the right ## original
+# right_plot <- ggplot(df, aes(x = Data)) +
+#   geom_histogram(binwidth = 0.5, fill = "orange", color = "black") +
+#   labs(title = "Histogram", x = "Data", y = "Frequency")+labs("Comparison between Frequency Polygon and Histogram")
+
+
+# # Create a histogram on the right ## fixed
+right_plot <- ggplot(df, aes(x = Data)) +
+  geom_histogram(binwidth = 0.5, fill = "orange", color = "black") +
+  labs(title = "Histogram",
+       subtitle = "Comparison between Frequency Polygon and Histogram",
+       x = "Data", 
+       y = "Frequency",
+       )
+
+# Combine both plots using cowplot library
+library(cowplot)
+combined_plot <- plot_grid(left_plot, right_plot, labels = "AUTO")
+
+# Display the combined plot
+print(combined_plot)
+
+```
+
+
+## Comparing various groups
+
+
+```{r, echo=FALSE,message=FALSE, warning=FALSE}
+# Load necessary libraries
+library(ggplot2)
+library(dplyr)
+
+# Set seed for reproducibility
+set.seed(123)
+
+# Create data for 5 groups
+num_points <- 300
+group_data <- data.frame(
+  Group = factor(rep(1:5, each = num_points)),
+  Value = c(
+    rexp(3 * num_points, rate = 0.5),       # 3 Exponential distributions
+    rgamma(num_points, shape = 3.5, rate = 1), # 1 Gamma distribution
+    rbeta(num_points, shape1 = 1, shape2 = 3) # 1 Beta distribution
+  )
+)
+
+# Create a frequency polygon plot
+ggplot(group_data, aes(x = Value, group = Group, color = Group)) +
+  geom_freqpoly(binwidth = 0.5) +
+  labs(
+    title = "Frequency Polygon for 5 Groups of Data",
+    x = "Value",
+    y = "Frequency"
+  ) +
+  theme_minimal()
+
+```
+## Box Plot in R Studio
+
+```{r, echo=FALSE,message=FALSE, warning=FALSE}
+# Load necessary libraries
+
+
+# Set seed for reproducibility
+set.seed(123)
+
+# Generate data from a normal distribution
+data <- rnorm(500, mean = 10, sd = 2)
+
+# Create a box plot
+boxplot_data <- data.frame(
+  Category = "Data",
+  Value = data
+)
+
+p <- ggplot(boxplot_data, aes(x = Value, y = Category)) +
+  geom_boxplot(fill = "lightblue", color = "blue") +
+  labs(
+    title = "Horizontal Box Plot with Median and Mean Lines",
+    x = "Value"
+  ) +
+  theme_minimal() +
+  coord_flip()  # Flip the coordinates to make it horizontal
+
+# Calculate median and mean
+median_value <- median(data)
+mean_value <- mean(data)
+
+# Annotate the plot with median and mean lines
+p  +
+  geom_vline(xintercept = mean_value + 2, color = "red", linetype = "dashed", size = 1) +
+  annotate("text", x = mean_value + 2, y = 1.5, label = "Mean", color = "red")
+```
+
+
+## Comparing groups with Box plots
+
+```{r, echo=FALSE,message=FALSE, warning=FALSE}
+#LOAD LIBRARIES
+
+# Create a sample dataset with five groups (replace with your own data)
+set.seed(123)
+data <- data.frame(
+  Group = rep(letters[1:5], each = 100),
+  Value = c(rnorm(100), rnorm(100, mean = 2), rnorm(100, mean = 4), rnorm(100, mean = 6), rnorm(100, mean = 8))
+)
+
+# Create a box plot
+ggplot(data, aes(x = Group, y = Value, fill = Group)) +
+  geom_boxplot() +
+  theme_minimal() +
+  labs(title = "Box Plots for Five Groups", x = "Group", y = "Value")
+
+```
+
+
+#Exercises
+
+Q1: Exploratory analysis of the "marketing" data.
+
+a. Download the "marketing" data from Minerva (also available from \\"https://web.stanford.edu/~hastie/ElemStatLearn/data.html"). Load the data into R.
+b. Summarise the data, including summary statistics and missing values for each variable.
+c. Plot histograms of the variables and discuss.
+d. Try to compute the correlations between variables. What are the obstacles?
+e. Investigate missingness in a number of variables. How can we do this?
+ Remove all instances that include at least one missing value.
+f. If you can, propose a model to describe the relationship between the Anual Income of Household from the other 13 demographics  attributes. 
+
+
+First set your working directory to where you have saved the file. You can download it directly from Minerva.
+```{r, echo=FALSE,message=FALSE, warning=FALSE}
+setwd("/Users/paktheweerangthong/Documents/Jah_File/J014.Academic/MSc.Financial_Mathematics/04.Learning From Data")
+```
+Things to try in answering the above:
+```{r, echo=FALSE,message=FALSE, warning=FALSE}
+# library(ggplot2)
+# library(Amelia)
+# library(corrplot)
+# library(rpart)
+# # mdata<-read.table("marketing.csv")
+# summary(mdata)
+# colnames(mdata)
+# cor(mdata)#NA's start causing problems
+# missmap(mdata)
+# delmdata<-mdata[complete.cases(mdata),]##Keeps only rows wihtout missing data
+# corel<-cor(delmdata)
+# corrplot(corel, method="shade")
+# cor(delmdata[,1],delmdata[,5])
+# grid.arrange(p1, p2, ncol = 2)
+
+
+# read file
+mdata <- read.table("marketing.csv", sep = ",", header = TRUE)
+
+# explore
+summary(mdata)
+colnames(mdata)
+
+# missing map
+library(Amelia)
+library(ggplotify)
+library(gridExtra)
+library(corrplot)
+
+# select column pairwise
+num <- sapply(mdata, is.numeric)
+corel <- cor(mdata[ , num], use = "pairwise.complete.obs")
+
+# draw graphs (separated)
+print(missmap(mdata))
+print(corrplot(corel, method = "shade"))
+
+# draw graph (combinded)
+p1 <- as.grob(~ missmap(mdata))                 # base -> grob
+p2 <- as.grob(~ corrplot(corel, method = "shade"))
+
+grid.arrange(p1, p2, ncol = 2)
+
+##Plot histograms of some of the variables
+```
+
+
+Q2: The aim of this exercise will be to analyse a dataset that includes the daily  closing prices of two crypto-currencies, namely "Bitcoin" and "Cardano" from the last year. The data were downloaded from Yahoo Finance.
+
+a. Load the data file "Crypto.csv" into R.
+b. Plot the prices over time for both currencies. Does it look plausible that  realisations of each price come from the same distribution? Can we infer anything about such a distribution?
+c. Now use the following transformation: $X_{t+1}=\ln(S_{t+1})-\ln S_t$. Where $S_t$ is the currency price at time $t$.
+d. Plot $X_{t+1}$ over time for both currencies. Is it now plausible that each $X_{t+1}$ comes from the same distribution?
+e. Explore missing data. Is it safe to just delete missing values?
+f. Delete all missing values and produce summary statistics and correlation for the two variables.
+g. Investigate the assumption of normality (i.e. that the log-returns are normally distributed). You can either use a Normality test (e.g. Kolmogorov--Smirnov) or a QQ-plot.  
+
+
+
+```{r, echo=FALSE,message=FALSE, warning=FALSE}
+library(ggplot2)
+library(Amelia)
+library(timeDate)
+library(corrplot)
+cdata<-read.csv("Crypto.csv", header = TRUE, as.is = TRUE)
+cdata$Cardano<-as.numeric(cdata$Cardano)
+cdata$Bitcoin<-as.numeric(cdata$Bitcoin)
+plot(cdata$Cardano)
+plot(cdata$Bitcoin)
+cdata$Cardano
+cdata<-data.frame(cdata)
+summary(cdata)
+colnames(cdata)
+plot(cdata[,1],cdata[,2])
+ggplot(cdata,aes(Date1,Bitcoin))+geom_point(na.rm=TRUE,color="blue")
+ggplot(cdata,aes(Date1,Cardano))+geom_point(na.rm=TRUE,color="blue")
+delcdata<-cdata[complete.cases(cdata),]
+corel<-cor(delcdata[,1:2])
+corrplot(corel, method="shade")
+logr1<-diff(log(cdata$Cardano),lag=1)##Create log-returns.
+logr2<-diff(log(cdata$Bitcoin),lag=1)
+plot(logr2)
+ks.test(logr1,"pnorm")
+ks.test(logr2,"pnorm")
+shapiro.test(logr1)
+shapiro.test(logr2)
+```
+
+
